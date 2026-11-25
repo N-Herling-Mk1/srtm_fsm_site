@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="846" viewBox="0 0 1240 846" font-family="Arial, Helvetica, sans-serif" font-size="12" xml:space="preserve" style="white-space:pre">
+<title>SRTM_TREE.pnl, patch 8e mockup</title>
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#b0b0b0" stroke-width="2"/></pattern></defs>
+<rect width="1240" height="846" fill="#f4f3f0"/>
+<rect x="0.5" y="0.5" width="1239" height="845" rx="0" fill="none" stroke="#6c6a66" stroke-width="1" />
+<rect x="1" y="1" width="1238" height="26" rx="0" fill="#2d4f86" stroke="none" stroke-width="1" />
+<text x="10" y="18" font-size="13" fill="#fff" text-anchor="start" font-weight="bold">SRTM_TREE.pnl&#160;&#160;(WinCC OA 3.19, SRTM_Monitor_v4)&#160;&#160;&#160;[patch 8e mockup]</text>
+<rect x="1218" y="6" width="16" height="14" rx="2" fill="#c9c9c9" stroke="#444" stroke-width="1" />
+<rect x="1196" y="6" width="16" height="14" rx="2" fill="#c9c9c9" stroke="#444" stroke-width="1" />
+<rect x="1174" y="6" width="16" height="14" rx="2" fill="#e06a5a" stroke="#444" stroke-width="1" />
+<rect x="0" y="27" width="1240" height="22" rx="0" fill="#fff1c2" stroke="#c79a1c" stroke-width="1" />
+<text x="620.0" y="42" font-size="11.5" fill="#6b4c00" text-anchor="middle" font-weight="bold">MOCKUP. States, values and times are ILLUSTRATIVE, not read from WinCC. Layout per tools/gen_panels.py; groups are the provisional G1/G2 split (QUESTIONS 9).</text>
+<text x="14" y="72" font-size="15" fill="#111" text-anchor="start" font-weight="bold">SRTM FSM&#160;&#160;&#160;three-layer state machine (live)</text>
+<text x="1226" y="72" font-size="14" fill="#0046dc" text-anchor="end" font-weight="bold">SRTM_FLEET&#160;&#160;&gt;&#160;&#160;SRTM_G2&#160;&#160;&gt;&#160;&#160;F06</text>
+<rect x="8" y="92" width="700" height="400" rx="0" fill="none" stroke="#00838f" stroke-width="3" />
+<rect x="590.4" y="83" width="107.60000000000001" height="17" rx="3" fill="#00838f" stroke="none" stroke-width="1" />
+<text x="644.2" y="96" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold">STATE MACHINE</text>
+<rect x="16" y="84" width="451.0" height="15" rx="0" fill="#f4f3f0" stroke="none" stroke-width="1" />
+<text x="21" y="96" font-size="11.5" fill="#2a2a2a" text-anchor="start">The tree: click a node to select it; its layer's band gets a blue edge</text>
+<rect x="18" y="110" width="680" height="50" rx="0" fill="#fbe0e0" stroke="#b9b6b0" stroke-width="1" />
+<text x="24" y="127" font-size="12" fill="#6e6e6e" text-anchor="start" font-weight="bold">L1 system</text>
+<text x="24" y="142" font-size="10.5" fill="#555" text-anchor="start">worst: ERROR</text>
+<rect x="18" y="170" width="680" height="50" rx="0" fill="#fbe0e0" stroke="#b9b6b0" stroke-width="1" />
+<text x="24" y="187" font-size="12" fill="#6e6e6e" text-anchor="start" font-weight="bold">L2 groups</text>
+<text x="24" y="202" font-size="10.5" fill="#555" text-anchor="start">worst: ERROR</text>
+<rect x="18" y="230" width="680" height="62" rx="0" fill="#fbe0e0" stroke="#0046dc" stroke-width="3" />
+<text x="24" y="247" font-size="12" fill="#111" text-anchor="start" font-weight="bold">L3 boards</text>
+<text x="24" y="262" font-size="10.5" fill="#555" text-anchor="start">worst: ERROR</text>
+<rect x="18" y="302" width="680" height="56" rx="0" fill="#fbe0e0" stroke="#b9b6b0" stroke-width="1" />
+<text x="24" y="319" font-size="12" fill="#6e6e6e" text-anchor="start" font-weight="bold">L4 devices</text>
+<text x="24" y="334" font-size="10.5" fill="#555" text-anchor="start">worst: ERROR</text>
+<line x1="398.0" y1="153" x2="253.0" y2="178" stroke="#3c3c3c" stroke-width="2.5"/>
+<line x1="253.0" y1="212" x2="144.25" y2="246" stroke="#3c3c3c" stroke-width="2"/>
+<line x1="253.0" y1="212" x2="216.75" y2="246" stroke="#3c3c3c" stroke-width="2"/>
+<line x1="253.0" y1="212" x2="289.25" y2="246" stroke="#3c3c3c" stroke-width="2"/>
+<line x1="253.0" y1="212" x2="361.75" y2="246" stroke="#3c3c3c" stroke-width="2"/>
+<line x1="398.0" y1="153" x2="543.0" y2="178" stroke="#ee2b2b" stroke-width="2.5"/>
+<line x1="543.0" y1="212" x2="434.25" y2="246" stroke="#3c3c3c" stroke-width="2"/>
+<line x1="543.0" y1="212" x2="506.75" y2="246" stroke="#ee2b2b" stroke-width="2"/>
+<line x1="543.0" y1="212" x2="579.25" y2="246" stroke="#3c3c3c" stroke-width="2"/>
+<line x1="543.0" y1="212" x2="651.75" y2="246" stroke="#3c3c3c" stroke-width="2"/>
+<ellipse cx="398.0" cy="135" rx="90" ry="18" fill="#ee2b2b" stroke="#3c3c3c" stroke-width="1.5"/>
+<text x="398.0" y="140" font-size="13" fill="#111" text-anchor="middle" font-weight="bold">SRTM_FLEET</text>
+<ellipse cx="253.0" cy="195" rx="70" ry="17" fill="#22c33a" stroke="#3c3c3c" stroke-width="1.5"/>
+<text x="253.0" y="200" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold">SRTM_G1</text>
+<ellipse cx="144.25" cy="261" rx="28" ry="15" fill="#22c33a" stroke="#3c3c3c" stroke-width="1.5"/>
+<text x="144.25" y="265" font-size="11.5" fill="#111" text-anchor="middle">F01*</text>
+<ellipse cx="216.75" cy="261" rx="28" ry="15" fill="#22c33a" stroke="#3c3c3c" stroke-width="1.5"/>
+<text x="216.75" y="265" font-size="11.5" fill="#111" text-anchor="middle">F02</text>
+<ellipse cx="289.25" cy="261" rx="28" ry="15" fill="#22c33a" stroke="#3c3c3c" stroke-width="1.5"/>
+<text x="289.25" y="265" font-size="11.5" fill="#111" text-anchor="middle">F03</text>
+<ellipse cx="361.75" cy="261" rx="28" ry="15" fill="#22c33a" stroke="#3c3c3c" stroke-width="1.5"/>
+<text x="361.75" y="265" font-size="11.5" fill="#111" text-anchor="middle">F04</text>
+<ellipse cx="543.0" cy="195" rx="70" ry="17" fill="#ee2b2b" stroke="#3c3c3c" stroke-width="1.5"/>
+<text x="543.0" y="200" font-size="12.5" fill="#111" text-anchor="middle" font-weight="bold">SRTM_G2</text>
+<ellipse cx="434.25" cy="261" rx="28" ry="15" fill="#22c33a" stroke="#3c3c3c" stroke-width="1.5"/>
+<text x="434.25" y="265" font-size="11.5" fill="#111" text-anchor="middle">F05</text>
+<ellipse cx="506.75" cy="261" rx="28" ry="15" fill="#ee2b2b" stroke="#0046dc" stroke-width="3"/>
+<text x="506.75" y="265" font-size="11.5" fill="#111" text-anchor="middle" font-weight="bold">F06</text>
+<ellipse cx="579.25" cy="261" rx="28" ry="15" fill="#22c33a" stroke="#3c3c3c" stroke-width="1.5"/>
+<text x="579.25" y="265" font-size="11.5" fill="#111" text-anchor="middle">F07</text>
+<ellipse cx="651.75" cy="261" rx="28" ry="15" fill="#22c33a" stroke="#3c3c3c" stroke-width="1.5"/>
+<text x="651.75" y="265" font-size="11.5" fill="#111" text-anchor="middle">F08</text>
+<line x1="506.75" y1="276" x2="263.0" y2="316" stroke="#8a8a8a" stroke-width="1.2"/>
+<rect x="226.0" y="316" width="74" height="28" rx="0" fill="#ee2b2b" stroke="#3c3c3c" stroke-width="2" />
+<text x="263.0" y="334" font-size="10.5" fill="#111" text-anchor="middle" font-weight="bold">IPMC_F06</text>
+<line x1="506.75" y1="276" x2="353.0" y2="316" stroke="#8a8a8a" stroke-width="1.2"/>
+<rect x="316.0" y="316" width="74" height="28" rx="0" fill="#22c33a" stroke="#3c3c3c" stroke-width="2" />
+<text x="353.0" y="334" font-size="10.5" fill="#111" text-anchor="middle" font-weight="bold">REGS_F06</text>
+<line x1="506.75" y1="276" x2="443.0" y2="316" stroke="#8a8a8a" stroke-width="1.2"/>
+<rect x="406.0" y="316" width="74" height="28" rx="0" fill="#22c33a" stroke="#3c3c3c" stroke-width="2" />
+<text x="443.0" y="334" font-size="10.5" fill="#111" text-anchor="middle" font-weight="bold">LASP_F06</text>
+<line x1="506.75" y1="276" x2="533.0" y2="316" stroke="#8a8a8a" stroke-width="1.2"/>
+<rect x="496.0" y="316" width="74" height="28" rx="0" fill="#22c33a" stroke="#3c3c3c" stroke-width="2" />
+<text x="533.0" y="334" font-size="10.5" fill="#111" text-anchor="middle" font-weight="bold">CMD_F06</text>
+<text x="22" y="386" font-size="11" fill="#333" text-anchor="start">ellipse: control unit (L1, L2) or board (L3)&#160;&#160;&#160;&#160;box: device unit (L4)&#160;&#160;&#160;&#160;* F01 is the live board</text>
+<text x="22" y="404" font-size="11" fill="#333" text-anchor="start">node fill = live FSM state&#160;&#160;&#160;&#160;link coloured = its child is not OK&#160;&#160;&#160;&#160;grey dashed = group excluded</text>
+<text x="22" y="422" font-size="11" fill="#333" text-anchor="start" font-weight="bold">band tint = worst state on that layer&#160;&#160;&#160;&#160;blue band edge = the selected node's layer</text>
+<rect x="22" y="440" width="14" height="14" rx="0" fill="#22c33a" stroke="#3c3c3c" stroke-width="1" />
+<text x="41" y="452" font-size="11" fill="#111" text-anchor="start">OK</text>
+<rect x="122" y="440" width="14" height="14" rx="0" fill="#f2e200" stroke="#3c3c3c" stroke-width="1" />
+<text x="141" y="452" font-size="11" fill="#111" text-anchor="start">WARNING</text>
+<rect x="222" y="440" width="14" height="14" rx="0" fill="#ee2b2b" stroke="#3c3c3c" stroke-width="1" />
+<text x="241" y="452" font-size="11" fill="#111" text-anchor="start">ERROR</text>
+<rect x="322" y="440" width="14" height="14" rx="0" fill="#2f7cf6" stroke="#3c3c3c" stroke-width="1" />
+<text x="341" y="452" font-size="11" fill="#111" text-anchor="start">SENDING</text>
+<rect x="422" y="440" width="14" height="14" rx="0" fill="#c8c8c8" stroke="#3c3c3c" stroke-width="1" />
+<text x="441" y="452" font-size="11" fill="#111" text-anchor="start">no state</text>
+<text x="22" y="478" font-size="11" fill="#555" text-anchor="start" font-style="italic">Self-test checks each band tint, the selected edge and the text in both new boxes (patch 8d, extended).</text>
+<rect x="718" y="92" width="514" height="400" rx="0" fill="none" stroke="#00838f" stroke-width="3" />
+<rect x="1114.4" y="83" width="107.60000000000001" height="17" rx="3" fill="#00838f" stroke="none" stroke-width="1" />
+<text x="1168.2" y="96" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold">STATE MACHINE</text>
+<rect x="726" y="84" width="91.89999999999999" height="15" rx="0" fill="#f4f3f0" stroke="none" stroke-width="1" />
+<text x="731" y="96" font-size="11.5" fill="#2a2a2a" text-anchor="start">At this level</text>
+<text x="730" y="118" font-size="14" fill="#111" text-anchor="start" font-weight="bold">F06&#160;&#160;&#160;layer 3: board (logical unit)</text>
+<rect x="1140" y="104" width="80" height="20" rx="3" fill="#ee2b2b" stroke="#3c3c3c" stroke-width="1" />
+<text x="1180" y="118" font-size="12" fill="#111" text-anchor="middle" font-weight="bold">ERROR</text>
+<text x="730" y="144" font-size="12" fill="#555" text-anchor="start">parent</text>
+<text x="830" y="144" font-size="12" fill="#111" text-anchor="start">SRTM_G2&#160;&#160;(mode: included)</text>
+<text x="730" y="164" font-size="12" fill="#555" text-anchor="start">data source</text>
+<text x="830" y="164" font-size="12" fill="#111" text-anchor="start">ghost05, OPC UA replay&#160;&#160;&#160;connected</text>
+<text x="730" y="184" font-size="12" fill="#555" text-anchor="start">data age</text>
+<text x="830" y="184" font-size="12" fill="#111" text-anchor="start">2 s&#160;&#160;(newest watched value; limit SRTM_LIVE_1.regs_stale_s)</text>
+<text x="730" y="216" font-size="12" fill="#111" text-anchor="start" font-weight="bold">Device units&#160;&#160;(click a row for the full values)</text>
+<text x="730" y="234" font-size="11" fill="#555" text-anchor="start" font-weight="bold">unit</text>
+<text x="830" y="234" font-size="11" fill="#555" text-anchor="start" font-weight="bold">state</text>
+<text x="910" y="234" font-size="11" fill="#555" text-anchor="start" font-weight="bold">the one line that matters</text>
+<rect x="726" y="244" width="498" height="28" rx="2" fill="#fff4f4" stroke="#b5b2ab" stroke-width="1" />
+<text x="732" y="263" font-size="12" fill="#111" text-anchor="start" font-weight="bold">IPMC_F06</text>
+<rect x="824" y="250" width="74" height="16" rx="2" fill="#ee2b2b" stroke="#3c3c3c" stroke-width="1" />
+<text x="861" y="262" font-size="10.5" fill="#111" text-anchor="middle" font-weight="bold">ERROR</text>
+<text x="910" y="263" font-size="11.5" fill="#111" text-anchor="start">mask 0x80: bit 7 (error class) set; valid TRUE</text>
+<text x="1214" y="263" font-size="13" fill="#777" text-anchor="end" font-weight="bold">&gt;</text>
+<rect x="726" y="278" width="498" height="28" rx="2" fill="#ffffff" stroke="#b5b2ab" stroke-width="1" />
+<text x="732" y="297" font-size="12" fill="#111" text-anchor="start" font-weight="bold">REGS_F06</text>
+<rect x="824" y="284" width="74" height="16" rx="2" fill="#22c33a" stroke="#3c3c3c" stroke-width="1" />
+<text x="861" y="296" font-size="10.5" fill="#111" text-anchor="middle" font-weight="bold">OK</text>
+<text x="910" y="297" font-size="11.5" fill="#111" text-anchor="start">FPGA_temp 31.2 C; band 15 / 38 / 42 C; 4 of 4 in band</text>
+<text x="1214" y="297" font-size="13" fill="#777" text-anchor="end" font-weight="bold">&gt;</text>
+<rect x="726" y="312" width="498" height="28" rx="2" fill="#ffffff" stroke="#b5b2ab" stroke-width="1" />
+<text x="732" y="331" font-size="12" fill="#111" text-anchor="start" font-weight="bold">LASP_F06</text>
+<rect x="824" y="318" width="74" height="16" rx="2" fill="#22c33a" stroke="#3c3c3c" stroke-width="1" />
+<text x="861" y="330" font-size="10.5" fill="#111" text-anchor="middle" font-weight="bold">OK</text>
+<text x="910" y="331" font-size="11.5" fill="#111" text-anchor="start">10 of 10 signals in band (5 / 90); valid TRUE</text>
+<text x="1214" y="331" font-size="13" fill="#777" text-anchor="end" font-weight="bold">&gt;</text>
+<rect x="726" y="346" width="498" height="28" rx="2" fill="#ffffff" stroke="#b5b2ab" stroke-width="1" />
+<text x="732" y="365" font-size="12" fill="#111" text-anchor="start" font-weight="bold">CMD_F06</text>
+<rect x="824" y="352" width="74" height="16" rx="2" fill="#22c33a" stroke="#3c3c3c" stroke-width="1" />
+<text x="861" y="364" font-size="10.5" fill="#111" text-anchor="middle" font-weight="bold">OK</text>
+<text x="910" y="365" font-size="11.5" fill="#111" text-anchor="start">seq 12 sent, 12 acknowledged; last ack 1.9 s</text>
+<text x="1214" y="365" font-size="13" fill="#777" text-anchor="end" font-weight="bold">&gt;</text>
+<text x="730" y="402" font-size="12" fill="#0046dc" text-anchor="start" font-weight="bold">Open: IPMC_F06 full values</text>
+<text x="730" y="422" font-size="11.5" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#222" text-anchor="start">IPMC_state 0x80&#160;&#160;&#160;IPMC_valid TRUE&#160;&#160;&#160;error bits: 7</text>
+<text x="730" y="440" font-size="11.5" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#222" text-anchor="start">warning bits: none&#160;&#160;&#160;last change 12:41:07</text>
+<text x="730" y="458" font-size="11.5" fill="#666" text-anchor="start">(the device box is the same view as the board window's IPMC block)</text>
+<rect x="8" y="504" width="800" height="300" rx="0" fill="none" stroke="#00838f" stroke-width="3" />
+<rect x="690.4" y="495" width="107.60000000000001" height="17" rx="3" fill="#00838f" stroke="none" stroke-width="1" />
+<text x="744.2" y="508" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold">STATE MACHINE</text>
+<rect x="16" y="496" width="54.1" height="15" rx="0" fill="#f4f3f0" stroke="none" stroke-width="1" />
+<text x="21" y="508" font-size="11.5" fill="#2a2a2a" text-anchor="start">Explain</text>
+<text x="20" y="530" font-size="13" fill="#111" text-anchor="start" font-weight="bold">Why F06 is ERROR</text>
+<text x="30" y="552" font-size="12" fill="#111" text-anchor="start">- IPMC_F06 is ERROR: the IPMC reports error bit 7 (mask 0x80).</text>
+<text x="30" y="571" font-size="12" fill="#111" text-anchor="start">- A board takes the worst of its four device units, so F06 is ERROR.</text>
+<text x="30" y="590" font-size="12" fill="#111" text-anchor="start">- It climbs: F06 -&gt; SRTM_G2 -&gt; SRTM_FLEET. SRTM_G1 and its four boards stay OK.</text>
+<text x="30" y="609" font-size="12" fill="#111" text-anchor="start">- It clears when the IPMC drops the bit; RECOVER does not clear a hardware fault.</text>
+<text x="20" y="640" font-size="13" fill="#111" text-anchor="start" font-weight="bold">What each button does from here</text>
+<rect x="22" y="652" width="140" height="23" rx="2" fill="#ece9e2" stroke="#7d7a74" stroke-width="1" />
+<line x1="23" y1="674" x2="161" y2="674" stroke="#9b978f" stroke-width="1"/>
+<text x="92.0" y="667.5" font-size="12" fill="#111" text-anchor="middle">Up</text>
+<text x="174" y="668" font-size="12" fill="#111" text-anchor="start">select SRTM_G2 (layer 2)</text>
+<rect x="22" y="679" width="140" height="23" rx="2" fill="#ece9e2" stroke="#7d7a74" stroke-width="1" />
+<line x1="23" y1="701" x2="161" y2="701" stroke="#9b978f" stroke-width="1"/>
+<text x="92.0" y="694.5" font-size="12" fill="#111" text-anchor="middle">Open FSM window</text>
+<text x="174" y="695" font-size="12" fill="#111" text-anchor="start">framework window for F06, with its test console</text>
+<rect x="22" y="706" width="140" height="23" rx="2" fill="#ece9e2" stroke="#7d7a74" stroke-width="1" />
+<line x1="23" y1="728" x2="161" y2="728" stroke="#9b978f" stroke-width="1"/>
+<text x="92.0" y="721.5" font-size="12" fill="#9a9a9a" text-anchor="middle">SEND</text>
+<text x="174" y="722" font-size="12" fill="#777" text-anchor="start">refused: the FSM accepts SEND only from OK (M3)</text>
+<rect x="22" y="733" width="140" height="23" rx="2" fill="#ece9e2" stroke="#7d7a74" stroke-width="1" />
+<line x1="23" y1="755" x2="161" y2="755" stroke="#9b978f" stroke-width="1"/>
+<text x="92.0" y="748.5" font-size="12" fill="#111" text-anchor="middle">RECOVER</text>
+<text x="174" y="749" font-size="12" fill="#111" text-anchor="start">clears a failed SEND; leaves this IPMC fault as it is</text>
+<rect x="22" y="760" width="140" height="23" rx="2" fill="#ece9e2" stroke="#7d7a74" stroke-width="1" />
+<line x1="23" y1="782" x2="161" y2="782" stroke="#9b978f" stroke-width="1"/>
+<text x="92.0" y="775.5" font-size="12" fill="#9a9a9a" text-anchor="middle">Exclude group</text>
+<text x="174" y="776" font-size="12" fill="#777" text-anchor="start">select a group first (L2)</text>
+<text x="20" y="796" font-size="11.5" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#333" text-anchor="start">console:&#160;&#160;selected F06 (L3, parent SRTM_G2)</text>
+<rect x="818" y="504" width="414" height="300" rx="0" fill="none" stroke="#00838f" stroke-width="3" />
+<rect x="1114.4" y="495" width="107.60000000000001" height="17" rx="3" fill="#00838f" stroke="none" stroke-width="1" />
+<text x="1168.2" y="508" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold">STATE MACHINE</text>
+<rect x="826" y="496" width="211.6" height="15" rx="0" fill="#f4f3f0" stroke="none" stroke-width="1" />
+<text x="831" y="508" font-size="11.5" fill="#2a2a2a" text-anchor="start">State changes seen, newest first</text>
+<text x="830" y="530" font-size="11.5" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#b00000" text-anchor="start">12:41:07&#160;&#160;L1&#160;&#160;SRTM_FLEET&#160;&#160;&#160;&#160;&#160;&#160;&#160;OK -&gt; ERROR</text>
+<text x="830" y="552" font-size="11.5" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#b00000" text-anchor="start">12:41:07&#160;&#160;L2&#160;&#160;SRTM_G2&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;OK -&gt; ERROR</text>
+<text x="830" y="574" font-size="11.5" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#b00000" text-anchor="start">12:41:07&#160;&#160;L3&#160;&#160;F06&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;OK -&gt; ERROR</text>
+<text x="830" y="596" font-size="11.5" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#b00000" text-anchor="start">12:41:07&#160;&#160;L4&#160;&#160;IPMC_F06&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;OK -&gt; ERROR</text>
+<text x="830" y="618" font-size="11.5" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#222" text-anchor="start">12:38:52&#160;&#160;L1&#160;&#160;SRTM_FLEET&#160;&#160;SENDING -&gt; OK</text>
+<text x="830" y="640" font-size="11.5" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#222" text-anchor="start">12:38:52&#160;&#160;L2&#160;&#160;SRTM_G2&#160;&#160;&#160;&#160;&#160;SENDING -&gt; OK</text>
+<text x="830" y="676" font-size="11" fill="#555" text-anchor="start">L1 system&#160;&#160;&#160;L2 group&#160;&#160;&#160;L3 board&#160;&#160;&#160;L4 device</text>
+<text x="830" y="694" font-size="11" fill="#555" text-anchor="start">one change climbs L4 -&gt; L3 -&gt; L2 -&gt; L1 in one poll</text>
+<rect x="830" y="762" width="100" height="26" rx="2" fill="#ece9e2" stroke="#7d7a74" stroke-width="1" />
+<line x1="831" y1="787" x2="929" y2="787" stroke="#9b978f" stroke-width="1"/>
+<text x="880.0" y="779.0" font-size="12" fill="#111" text-anchor="middle">Clear</text>
+<rect x="940" y="762" width="100" height="26" rx="2" fill="#ece9e2" stroke="#7d7a74" stroke-width="1" />
+<line x1="941" y1="787" x2="1039" y2="787" stroke="#9b978f" stroke-width="1"/>
+<text x="990.0" y="779.0" font-size="12" fill="#111" text-anchor="middle">Self-test</text>
+<rect x="937" y="759" width="106" height="32" rx="3" fill="none" stroke="#a0189b" stroke-width="3" />
+<text x="1050" y="779" font-size="11" fill="#555" text-anchor="start">last result: n / n PASS shown here</text>
+<rect x="430" y="815" width="26" height="14" rx="2" fill="none" stroke="#00838f" stroke-width="3" />
+<text x="462" y="827" font-size="11" fill="#00838f" text-anchor="start" font-weight="bold">state machine</text>
+<rect x="560" y="815" width="26" height="14" rx="2" fill="none" stroke="#a0189b" stroke-width="3" />
+<text x="592" y="827" font-size="11" fill="#a0189b" text-anchor="start" font-weight="bold">demo / scripted (also Self-test)</text>
+<text x="810" y="827" font-size="11" fill="#111" text-anchor="start"></text>
+<text x="14" y="826" font-size="11.5" fill="#333" text-anchor="start">live: 12:41:09&#160;&#160;&#160;poll 812 (every 0.5 s)&#160;&#160;&#160;nodes: 1 system, 2 groups, 8 boards</text>
+<circle cx="150" cy="125" r="9" fill="#555555"/>
+<text x="150" y="129" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="705" cy="115" r="9" fill="#555555"/>
+<text x="705" y="119" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="1080" cy="105" r="9" fill="#555555"/>
+<text x="1080" y="109" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="1215" cy="260" r="9" fill="#555555"/>
+<text x="1215" y="264" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<circle cx="70" cy="512" r="9" fill="#555555"/>
+<text x="70" y="516" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<circle cx="1105" cy="512" r="9" fill="#555555"/>
+<text x="1105" y="516" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">6</text>
+<rect x="770" y="812" width="462" height="22" rx="3" fill="#f3ecfc" stroke="#555555" stroke-width="1" />
+<text x="778" y="827" font-size="10.5" fill="#3d1b70" text-anchor="start">New in 8e:&#160;&#160;1 band tint&#160;&#160;&#160;2 selected-layer edge&#160;&#160;&#160;3 At this level&#160;&#160;&#160;4 device rows&#160;&#160;&#160;5 Explain&#160;&#160;&#160;6 list</text>
+</svg>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRTM FSM: panel design</title>
+<meta name="description" content="Finite state machine for the SRTM boards, ATLAS DCS, University of Arizona ATLAS group.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000; --muted:#59616b; --rule:#dcdfe3; --paper:#fff; --accent:#e8230a; --tint:#fff1ed;
+  --display:"Orbitron","Eurostile","Arial Black",sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --mono:"Share Tech Mono","SFMono-Regular",Consolas,monospace;
+  --col:44rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--body)}
+a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--col);margin:0 auto;padding:0 1.25rem}
+header.wrap{padding-top:3.5rem;padding-bottom:1.5rem}
+.mark{display:flex;align-items:center;gap:1rem}
+.mark img{width:3.25rem;height:3.25rem}
+h1{font:900 clamp(2.6rem,8vw,4.4rem)/.95 var(--display);letter-spacing:.02em;margin:0}
+.lede{font-size:1.25rem;line-height:1.45;margin:1.25rem 0 .5rem;max-width:38rem}
+.meta{color:var(--muted);font-size:.95rem;margin:0}
+h2{font:900 1.35rem/1.2 var(--display);letter-spacing:.03em;margin:3.5rem 0 1rem;padding-top:1rem;border-top:3px solid var(--ink)}
+.sub{color:var(--muted);margin:-.5rem 0 1.25rem}
+
+/* chart — the one wide element */
+.chart{max-width:84rem;margin:0 auto;padding:0 1.25rem}
+.chart h2{max-width:var(--col);margin-left:auto;margin-right:auto}
+.chart .sub{max-width:var(--col);margin-left:auto;margin-right:auto}
+.scroller{overflow-x:auto;border:1px solid var(--rule);background:#fff}
+svg.flow{display:block;width:100%;min-width:62rem;height:auto}
+.lane{font:700 12px var(--display);letter-spacing:.06em;fill:var(--muted)}
+.lane-rule{stroke:var(--rule);stroke-width:1}
+.node rect.box{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.node.exists rect.box{stroke:var(--muted);stroke-dasharray:4 3}
+.node.assumed rect.box{stroke:var(--accent);stroke-dasharray:6 4}
+.node.tool rect.box{fill:#f6f7f8;stroke:var(--rule)}
+.node text.l{font:15px var(--mono);fill:var(--ink)}
+.node text.s{font:500 12px var(--body);fill:var(--muted)}
+.node text.i{font:13px var(--mono);fill:var(--ink)}
+.node text.k2{font:600 11px var(--body);fill:var(--muted);letter-spacing:.04em}
+.node text.b{font:12px var(--mono);fill:var(--muted);text-anchor:end}
+.node{cursor:pointer;transition:opacity .2s}
+.node:hover rect.box{stroke-width:2.5}
+.node.hit rect.box{stroke:var(--accent);stroke-width:2.5;fill:var(--tint);stroke-dasharray:none}
+.node.hit text.b{fill:var(--accent)}
+.node.sel rect.box{stroke:var(--accent);stroke-width:3.5}
+.flow.dim .node:not(.hit):not(.sel){opacity:.3}
+.flow.dim .edge{opacity:.25}
+.edge{fill:none;stroke-width:1.5;transition:opacity .2s}
+.edge.data{stroke:var(--ink)}
+.edge.cmd{stroke:var(--accent);stroke-width:2}
+.edge.cfg{stroke:var(--muted);stroke-dasharray:5 4}
+.panels{max-width:84rem;margin:0 auto;padding:0 1.25rem}
+.panels h2,.panels .sub{max-width:var(--col);margin-left:auto;margin-right:auto}
+.panels .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:60rem;margin:0 auto}
+.panels .thumb{display:block;text-decoration:none;border:1px solid var(--rule);background:#fff}
+.panels .thumb:hover{border-color:var(--accent)}
+.panels .thumb img{display:block;width:100%;height:auto}
+.panels .thumb span{display:block;padding:.5rem .7rem;font-weight:600;font-size:.95rem;border-top:1px solid var(--rule)}
+.panels .more{max-width:var(--col);margin:1rem auto 0}
+@media (max-width:700px){.panels .thumbs{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;font-size:.9rem;color:var(--muted);margin:.75rem 0 0;padding:0;list-style:none;max-width:var(--col);margin-inline:auto}
+.legend i{display:inline-block;width:2rem;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:.5rem}
+.legend .c i{border-color:var(--accent)} .legend .f i{border-top:2px dashed var(--muted)}
+.detail{max-width:var(--col);margin:1.25rem auto 0;min-height:10rem;border-left:4px solid var(--accent);padding:.25rem 0 .25rem 1.25rem}
+.detail h3{font:1.4rem var(--mono);margin:0 0 .25rem}
+.detail p{margin:.4rem 0}
+.detail .k{color:var(--muted);font-size:.9rem}
+.detail code{font-family:var(--mono);font-size:.95em}
+
+/* milestones: a real sequence */
+ol.milestones{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+ol.milestones li{border-bottom:1px solid var(--rule)}
+.ms-links{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;padding:0 .25rem .9rem 5.75rem;font-size:.95rem}
+.ms-links.none{color:var(--muted)}
+@media (max-width:560px){.ms-links{padding-left:4.2rem}}
+button.ms{all:unset;box-sizing:border-box;display:grid;grid-template-columns:4.5rem 1fr;gap:1rem;width:100%;padding:1rem .25rem;cursor:pointer}
+button.ms:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+button.ms:hover .ms-title{color:var(--accent)}
+button.ms[aria-pressed="true"]{background:var(--tint);box-shadow:inset 4px 0 0 var(--accent)}
+.ms-id{font:900 1.9rem/1 var(--display);padding-left:.5rem}
+.ms-body{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem}
+.ms-title{font-weight:600;font-size:1.1rem}
+.ms-status{font:.85rem var(--mono);color:var(--muted)}
+.ms-status.s-in-progress{color:#fff;background:var(--accent);padding:0 .4rem}
+.ms-demo{flex-basis:100%;color:var(--muted)}
+
+dl.asm{display:grid;grid-template-columns:8rem 1fr;gap:.6rem 1.25rem;margin:0}
+dl.asm dt{font-weight:600} dl.asm dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+td{padding:.55rem .5rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.mono{font-family:var(--mono)}
+ul.links{list-style:none;padding:0;margin:0}
+ul.links li{padding:.6rem 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column}
+ul.links li span{color:var(--muted);font-size:.95rem}
+ul.links li.archive a{color:var(--muted)}
+h3.minor{font:600 1rem var(--body);color:var(--muted);margin:1.5rem 0 .25rem}
+footer{margin:4rem auto 3rem;color:var(--muted);font-size:.9rem}
+@media (max-width:560px){dl.asm{grid-template-columns:1fr} dl.asm dd{margin-bottom:.6rem} button.ms{grid-template-columns:3.2rem 1fr}}
+
+.progress{margin:1.75rem 0 0}
+.progress ol{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:0;margin:0}
+.progress .seg{height:2.1rem;border:2px solid var(--rule);display:flex;align-items:center;justify-content:center;font:900 .8rem var(--display);color:var(--muted)}
+.progress .seg.s-done{background:var(--ink);border-color:var(--ink);color:#fff}
+.progress .seg.s-next{border-color:var(--accent);color:var(--accent)}
+.progress p{margin:.5rem 0 0;font-size:.95rem}
+.ms-status.s-done{color:#fff;background:var(--ink);padding:0 .4rem}
+.ms-status.s-next{color:var(--accent);border:1px solid var(--accent);padding:0 .35rem}
+ul.log{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+ul.log li{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule)}
+ul.log li span{color:var(--muted);font-size:.9rem;padding-top:.15rem}
+ul.log li p{margin:0}
+@media (max-width:560px){ul.log li{grid-template-columns:1fr;gap:.2rem}}
+.node.done rect.box{stroke-width:2.5;stroke:var(--ink)}
+.node.done text.b{fill:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.design{max-width:84rem;margin:0 auto;padding:0 1.25rem}
+.design h2,.design .cap{max-width:var(--col);margin-left:auto;margin-right:auto}
+.design figure{margin:0 0 1rem}
+.design figure a{display:block;border:1px solid var(--rule);background:#fff}
+.design img{display:block;width:100%;height:auto}
+.design .cap{color:var(--muted)}
+.design .full{max-width:var(--col);margin:.25rem auto 0;font-size:.95rem}
+dl.notes{display:grid;grid-template-columns:11rem 1fr;gap:.5rem 1.25rem;margin:0}
+dl.notes dt{font-weight:600} dl.notes dd{margin:0}
+@media (max-width:560px){dl.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="mark"><img src="favicon.svg" alt=""><h1>SRTM FSM</h1></div>
+  <p class="lede">Panel design: the operator panels that close milestone M8.</p>
+  <p class="meta">Mockups drawn from the panel generator&#x27;s geometry and the provisional two-group split; states, values and times in them are illustrative, not read from WinCC. Updated 25 Nov 2026. <a href="index.html">Back to the project page</a></p>
+  <p class="meta">On this page: <a href='#srtm-tree-8e-mockup'>SRTM_TREE</a> &middot; <a href='#srtm-demo-mockup'>SRTM_DEMO</a> &middot; <a href="#notes">How to read them</a></p>
+</header>
+
+<section class="design" id="srtm-tree-8e-mockup" aria-labelledby="h-srtm-tree-8e-mockup">
+  <h2 id="h-srtm-tree-8e-mockup">SRTM_TREE: the state machine (patch 8e, mockup)</h2>
+  <p class="cap">The three layers in one window, operated by hand. Each band is tinted by the worst state on its layer; the selected layer has a blue edge. &#x27;At this level&#x27; shows the selected board&#x27;s four device units; &#x27;Explain&#x27; says why the node is in its state and what each button would do. Teal border: state machine.</p>
+  <figure><a href="assets/mockups/SRTM_TREE_8e_mockup.svg"><img src="assets/mockups/SRTM_TREE_8e_mockup.svg" alt="SRTM_TREE: the state machine (patch 8e, mockup)"></a></figure>
+  <p class="full"><a href="assets/mockups/SRTM_TREE_8e_mockup.svg">Open full size</a></p>
+</section>
+
+<section class="design" id="srtm-demo-mockup" aria-labelledby="h-srtm-demo-mockup">
+  <h2 id="h-srtm-demo-mockup">SRTM_DEMO: the guided tour (mockup)</h2>
+  <p class="cap">The same live tree, driven by a 16-step script. NOW says what just happened, NEXT what comes and when; each step is checked against the real tree and marked ok or MISS. Magenta border: demo and scripted parts. Shown at step 5, group G2 excluded: G2 and its faulted board stay red, the top reads OK.</p>
+  <figure><a href="assets/mockups/SRTM_DEMO_mockup.svg"><img src="assets/mockups/SRTM_DEMO_mockup.svg" alt="SRTM_DEMO: the guided tour (mockup)"></a></figure>
+  <p class="full"><a href="assets/mockups/SRTM_DEMO_mockup.svg">Open full size</a></p>
+</section>
+<main class="wrap">
+  <section id="notes" aria-labelledby="h-notes">
+    <h2 id="h-notes">How to read them</h2>
+    <dl class="notes"><dt>Teal border</dt><dd>State machine: parts that show the FSM or are operated by hand (the tree, &#x27;At this level&#x27;, &#x27;Explain&#x27;, the change list).</dd><dt>Magenta border</dt><dd>Demo: anything that drives the machine by script (narration, tour, controls, and the Self-test button).</dd><dt>Node fill</dt><dd>The node&#x27;s live FSM state: green OK, yellow WARNING, red ERROR, blue SENDING, grey no state.</dd><dt>Band tint</dt><dd>Each layer&#x27;s band takes the worst state on that layer (to be confirmed); the selected layer has a blue edge.</dd><dt>Ellipse, box</dt><dd>CERN&#x27;s tree notation: ellipses for control units (system, groups) and boards, boxes for device units.</dd><dt>Grey dashed link</dt><dd>A group excluded from the top: the top ignores its state, as in tour step 5.</dd></dl>
+  </section>
+</main>
+<footer class="wrap"><a href="index.html">Back to the project page</a></footer>
+</body>
+</html>
