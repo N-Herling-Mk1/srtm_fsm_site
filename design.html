@@ -65,13 +65,17 @@ svg.flow{display:block;width:100%;min-width:62rem;height:auto}
 .edge.cfg{stroke:var(--muted);stroke-dasharray:5 4}
 .panels{max-width:84rem;margin:0 auto;padding:0 1.25rem}
 .panels h2,.panels .sub{max-width:var(--col);margin-left:auto;margin-right:auto}
-.panels .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:60rem;margin:0 auto}
+.panels .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:51rem;margin:0 auto}
 .panels .thumb{display:block;text-decoration:none;border:1px solid var(--rule);background:#fff}
 .panels .thumb:hover{border-color:var(--accent)}
 .panels .thumb img{display:block;width:100%;height:auto}
 .panels .thumb span{display:block;padding:.5rem .7rem;font-weight:600;font-size:.95rem;border-top:1px solid var(--rule)}
-.panels .more{max-width:var(--col);margin:1rem auto 0}
+.panels .more{max-width:51rem;margin:1.25rem auto 0;text-align:center}
 @media (max-width:700px){.panels .thumbs{grid-template-columns:1fr}}
+a.btn{display:inline-block;font:700 .85rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:.7rem 1.1rem;transition:background .15s,color .15s,border-color .15s}
+a.btn:hover{background:var(--ink);color:#fff}
+a.btn.accent{border-color:var(--accent);color:var(--accent)}
+a.btn.accent:hover{background:var(--accent);color:#fff}
 .legend{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;font-size:.9rem;color:var(--muted);margin:.75rem 0 0;padding:0;list-style:none;max-width:var(--col);margin-inline:auto}
 .legend i{display:inline-block;width:2rem;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:.5rem}
 .legend .c i{border-color:var(--accent)} .legend .f i{border-top:2px dashed var(--muted)}
@@ -112,7 +116,7 @@ footer{margin:4rem auto 3rem;color:var(--muted);font-size:.9rem}
 @media (max-width:560px){dl.asm{grid-template-columns:1fr} dl.asm dd{margin-bottom:.6rem} button.ms{grid-template-columns:3.2rem 1fr}}
 
 .progress{margin:1.75rem 0 0}
-.progress ol{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:0;margin:0}
+.progress ol{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:0;margin:0}
 .progress .seg{height:2.1rem;border:2px solid var(--rule);display:flex;align-items:center;justify-content:center;font:900 .8rem var(--display);color:var(--muted)}
 .progress .seg.s-done{background:var(--ink);border-color:var(--ink);color:#fff}
 .progress .seg.s-next{border-color:var(--accent);color:var(--accent)}
@@ -130,11 +134,11 @@ ul.log li p{margin:0}
 
 .design{max-width:84rem;margin:0 auto;padding:0 1.25rem}
 .design h2,.design .cap{max-width:var(--col);margin-left:auto;margin-right:auto}
-.design figure{margin:0 0 1rem}
+.design figure{max-width:69rem;margin:0 auto 1rem}
 .design figure a{display:block;border:1px solid var(--rule);background:#fff}
 .design img{display:block;width:100%;height:auto}
 .design .cap{color:var(--muted)}
-.design .full{max-width:var(--col);margin:.25rem auto 0;font-size:.95rem}
+.design .full{max-width:69rem;margin:.5rem auto 0;text-align:right}
 dl.notes{display:grid;grid-template-columns:11rem 1fr;gap:.5rem 1.25rem;margin:0}
 dl.notes dt{font-weight:600} dl.notes dd{margin:0}
 @media (max-width:560px){dl.notes{grid-template-columns:1fr}}
@@ -144,7 +148,8 @@ dl.notes dt{font-weight:600} dl.notes dd{margin:0}
 <header class="wrap">
   <div class="mark"><img src="favicon.svg" alt=""><h1>SRTM FSM</h1></div>
   <p class="lede">Panel design: the operator panels that close milestone M8.</p>
-  <p class="meta">Mockups drawn from the panel generator&#x27;s geometry and the provisional two-group split; states, values and times in them are illustrative, not read from WinCC. Updated 25 Nov 2026. <a href="index.html">Back to the project page</a></p>
+  <p class="meta">Mockups drawn from the panel generator&#x27;s geometry and the provisional two-group split; states, values and times in them are illustrative, not read from WinCC. Updated 25 Nov 2026.</p>
+  <p class="meta" style="margin-top:.9rem"><a class="btn" href="index.html">Back to the project page</a></p>
   <p class="meta">On this page: <a href='#srtm-tree-8e-mockup'>SRTM_TREE</a> &middot; <a href='#srtm-demo-mockup'>SRTM_DEMO</a> &middot; <a href="#notes">How to read them</a></p>
 </header>
 
@@ -152,14 +157,14 @@ dl.notes dt{font-weight:600} dl.notes dd{margin:0}
   <h2 id="h-srtm-tree-8e-mockup">SRTM_TREE: the state machine (patch 8e, mockup)</h2>
   <p class="cap">The three layers in one window, operated by hand. Each band is tinted by the worst state on its layer; the selected layer has a blue edge. &#x27;At this level&#x27; shows the selected board&#x27;s four device units; &#x27;Explain&#x27; says why the node is in its state and what each button would do. Teal border: state machine.</p>
   <figure><a href="assets/mockups/SRTM_TREE_8e_mockup.svg"><img src="assets/mockups/SRTM_TREE_8e_mockup.svg" alt="SRTM_TREE: the state machine (patch 8e, mockup)"></a></figure>
-  <p class="full"><a href="assets/mockups/SRTM_TREE_8e_mockup.svg">Open full size</a></p>
+  <p class="full"><a class="btn accent" href="assets/mockups/SRTM_TREE_8e_mockup.svg">Open full size</a></p>
 </section>
 
 <section class="design" id="srtm-demo-mockup" aria-labelledby="h-srtm-demo-mockup">
   <h2 id="h-srtm-demo-mockup">SRTM_DEMO: the guided tour (mockup)</h2>
   <p class="cap">The same live tree, driven by a 16-step script. NOW says what just happened, NEXT what comes and when; each step is checked against the real tree and marked ok or MISS. Magenta border: demo and scripted parts. Shown at step 5, group G2 excluded: G2 and its faulted board stay red, the top reads OK.</p>
   <figure><a href="assets/mockups/SRTM_DEMO_mockup.svg"><img src="assets/mockups/SRTM_DEMO_mockup.svg" alt="SRTM_DEMO: the guided tour (mockup)"></a></figure>
-  <p class="full"><a href="assets/mockups/SRTM_DEMO_mockup.svg">Open full size</a></p>
+  <p class="full"><a class="btn accent" href="assets/mockups/SRTM_DEMO_mockup.svg">Open full size</a></p>
 </section>
 <main class="wrap">
   <section id="notes" aria-labelledby="h-notes">
@@ -167,6 +172,6 @@ dl.notes dt{font-weight:600} dl.notes dd{margin:0}
     <dl class="notes"><dt>Teal border</dt><dd>State machine: parts that show the FSM or are operated by hand (the tree, &#x27;At this level&#x27;, &#x27;Explain&#x27;, the change list).</dd><dt>Magenta border</dt><dd>Demo: anything that drives the machine by script (narration, tour, controls, and the Self-test button).</dd><dt>Node fill</dt><dd>The node&#x27;s live FSM state: green OK, yellow WARNING, red ERROR, blue SENDING, grey no state.</dd><dt>Band tint</dt><dd>Each layer&#x27;s band takes the worst state on that layer (to be confirmed); the selected layer has a blue edge.</dd><dt>Ellipse, box</dt><dd>CERN&#x27;s tree notation: ellipses for control units (system, groups) and boards, boxes for device units.</dd><dt>Grey dashed link</dt><dd>A group excluded from the top: the top ignores its state, as in tour step 5.</dd></dl>
   </section>
 </main>
-<footer class="wrap"><a href="index.html">Back to the project page</a></footer>
+<footer class="wrap"><a class="btn" href="index.html">Back to the project page</a></footer>
 </body>
 </html>

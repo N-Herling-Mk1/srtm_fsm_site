@@ -65,13 +65,17 @@ svg.flow{display:block;width:100%;min-width:62rem;height:auto}
 .edge.cfg{stroke:var(--muted);stroke-dasharray:5 4}
 .panels{max-width:84rem;margin:0 auto;padding:0 1.25rem}
 .panels h2,.panels .sub{max-width:var(--col);margin-left:auto;margin-right:auto}
-.panels .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:60rem;margin:0 auto}
+.panels .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:51rem;margin:0 auto}
 .panels .thumb{display:block;text-decoration:none;border:1px solid var(--rule);background:#fff}
 .panels .thumb:hover{border-color:var(--accent)}
 .panels .thumb img{display:block;width:100%;height:auto}
 .panels .thumb span{display:block;padding:.5rem .7rem;font-weight:600;font-size:.95rem;border-top:1px solid var(--rule)}
-.panels .more{max-width:var(--col);margin:1rem auto 0}
+.panels .more{max-width:51rem;margin:1.25rem auto 0;text-align:center}
 @media (max-width:700px){.panels .thumbs{grid-template-columns:1fr}}
+a.btn{display:inline-block;font:700 .85rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:.7rem 1.1rem;transition:background .15s,color .15s,border-color .15s}
+a.btn:hover{background:var(--ink);color:#fff}
+a.btn.accent{border-color:var(--accent);color:var(--accent)}
+a.btn.accent:hover{background:var(--accent);color:#fff}
 .legend{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;font-size:.9rem;color:var(--muted);margin:.75rem 0 0;padding:0;list-style:none;max-width:var(--col);margin-inline:auto}
 .legend i{display:inline-block;width:2rem;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:.5rem}
 .legend .c i{border-color:var(--accent)} .legend .f i{border-top:2px dashed var(--muted)}
@@ -112,7 +116,7 @@ footer{margin:4rem auto 3rem;color:var(--muted);font-size:.9rem}
 @media (max-width:560px){dl.asm{grid-template-columns:1fr} dl.asm dd{margin-bottom:.6rem} button.ms{grid-template-columns:3.2rem 1fr}}
 
 .progress{margin:1.75rem 0 0}
-.progress ol{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:0;margin:0}
+.progress ol{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:0;margin:0}
 .progress .seg{height:2.1rem;border:2px solid var(--rule);display:flex;align-items:center;justify-content:center;font:900 .8rem var(--display);color:var(--muted)}
 .progress .seg.s-done{background:var(--ink);border-color:var(--ink);color:#fff}
 .progress .seg.s-next{border-color:var(--accent);color:var(--accent)}
@@ -134,7 +138,7 @@ ul.log li p{margin:0}
   <div class="mark"><img src="favicon.svg" alt=""><h1>SRTM FSM</h1></div>
   <p class="lede">A JCOP finite state machine for the SRTM boards on the LAr signal processors: every board, its LASP and its IPMC reduced to one state, carried up the tree, with sends carried down.</p>
   <p class="meta">University of Arizona ATLAS group, DCS prototype on WinCC OA with the CERN JCOP framework. A public summary: the code, tests and records are kept in a private repository. Updated 25 Nov 2026.</p>
-  <p class="meta nav"><a href="design.html">Panel design (mockups)</a></p>
+  <p class="meta nav" style="margin-top:.9rem"><a class="btn" href="design.html">Panel design (mockups)</a></p>
   <div class="progress" aria-label="Milestone progress">
     <ol><li class='seg s-done' title='M1: One IPMC device changes colour (done)'><span>M1</span></li><li class='seg s-done' title='M2: A full board (done)'><span>M2</span></li><li class='seg s-done' title='M3: Sending (done)'><span>M3</span></li><li class='seg s-done' title='M4: Liveness (done)'><span>M4</span></li><li class='seg s-done' title='M5: The fleet, by script (done)'><span>M5</span></li><li class='seg s-done' title='M6: Scale (done)'><span>M6</span></li><li class='seg s-done' title='M7: Alarms (done)'><span>M7</span></li><li class='seg s-in-progress' title='M8: Panels and the group layer (in progress)'><span>M8</span></li><li class='seg s-planned' title='M9: Archiving (planned)'><span>M9</span></li></ol>
     <p>7 of 9 milestones done. Next: M8, panels and the group layer.</p>
@@ -156,7 +160,7 @@ ul.log li p{margin:0}
   <p class="sub">Mockups of the operator panels being built now, on their own page. States and values in them are illustrative.</p>
   <div class="thumbs"><a class='thumb' href='design.html#srtm-tree-8e-mockup'><img src='assets/mockups/SRTM_TREE_8e_mockup.svg' alt='' loading='lazy'><span>SRTM_TREE: the state machine (patch 8e, mockup)</span></a>
 <a class='thumb' href='design.html#srtm-demo-mockup'><img src='assets/mockups/SRTM_DEMO_mockup.svg' alt='' loading='lazy'><span>SRTM_DEMO: the guided tour (mockup)</span></a></div>
-  <p class="more"><a href="design.html">Open the panel design page</a></p>
+  <p class="more"><a class="btn accent" href="design.html">Open the panel design page</a></p>
 </section>
 
 <main class="wrap">
