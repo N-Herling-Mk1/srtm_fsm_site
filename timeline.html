@@ -23,7 +23,8 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--body)}
 a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:var(--col);margin:0 auto;padding:0 1.25rem}
+/* left-aligned; right margin = half the centred layout's */
+.wrap{max-width:none;margin:0;padding:0 calc(1.25rem + max(0px, (100% - var(--col)) / 4)) 0 1.25rem}
 header.wrap{padding-top:2.75rem;padding-bottom:.5rem}
 h1{font:900 clamp(2rem,6vw,3.2rem)/1 var(--display);letter-spacing:.02em;margin:0}
 .lede{font-size:1.15rem;margin:1rem 0 .4rem}
