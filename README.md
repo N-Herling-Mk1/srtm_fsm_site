@@ -1,5 +1,9 @@
 # srtm_fsm_site
 
+[![Open the front end](assets/open-front-end.svg)](https://n-herling-mk1.github.io/srtm_fsm_site/)
+
+**Front end:** <https://n-herling-mk1.github.io/srtm_fsm_site/>
+
 Public front end for the SRTM finite-state-machine prototype: a JCOP FSM on WinCC OA for the SRTM boards on the
 LAr signal processors, University of Arizona ATLAS group.
 

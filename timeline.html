@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRTM FSM: timeline and to-do</title>
+<meta name="description" content="SRTM FSM project timeline, to-dos, questions and immediate goals.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000; --muted:#59616b; --rule:#dcdfe3; --paper:#fff; --accent:#e8230a; --tint:#fff1ed; --ok:#0a7d3b;
+  --display:"Orbitron","Eurostile","Arial Black",sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --mono:"Share Tech Mono","SFMono-Regular",Consolas,monospace;
+  --col:44rem;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--body)}
+a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--col);margin:0 auto;padding:0 1.25rem}
+header.wrap{padding-top:2.75rem;padding-bottom:.5rem}
+h1{font:900 clamp(2rem,6vw,3.2rem)/1 var(--display);letter-spacing:.02em;margin:0}
+.lede{font-size:1.15rem;margin:1rem 0 .4rem}
+.meta{color:var(--muted);font-size:.95rem;margin:0}
+#status{font:.95rem var(--mono);color:var(--muted);margin:1rem 0 0;min-height:1.4em}
+#status.ok{color:var(--ok)} #status.err{color:var(--accent)}
+
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.25rem 0 0}
+.filters button{font:700 .72rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  background:#fff;color:var(--ink);border:2px solid var(--rule);padding:.5rem .7rem}
+.filters button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.filters .sep{width:1px;background:var(--rule);margin:0 .3rem}
+
+/* timeline spine */
+.tl{position:relative;margin:2rem 0 0;padding-left:1.75rem;border-left:3px solid var(--ink)}
+.entry{position:relative;margin:0 0 2.5rem}
+.entry::before{content:"";position:absolute;left:calc(-1.75rem - 9px);top:.35rem;width:15px;height:15px;background:var(--accent);border:3px solid var(--ink)}
+.entry h2{font:900 1.3rem/1.2 var(--display);letter-spacing:.03em;margin:0}
+.entry .iso{font:.85rem var(--mono);color:var(--muted)}
+.entry h3{font:700 .78rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .5rem}
+ul.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+ul.items li{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .8rem;align-items:baseline;padding:.65rem .25rem;border-bottom:1px solid var(--rule)}
+ul.items li.goal{box-shadow:inset 4px 0 0 var(--accent);padding-left:.8rem}
+.tag{font:.8rem var(--mono);padding:0 .4rem;border:1px solid var(--ink);white-space:nowrap}
+.tag.q{border-color:var(--muted);color:var(--muted)}
+.tag.n{background:var(--accent);border-color:var(--accent);color:#fff}
+.owner{font:600 .9rem var(--body)}
+.txt{grid-column:2}
+.sub{grid-column:2;color:var(--muted);font-size:.95rem}
+.sub b{color:var(--ink);font-weight:600}
+.st{grid-column:3;grid-row:1;font:.8rem var(--mono);padding:0 .4rem;white-space:nowrap}
+.st.open{color:var(--accent);border:1px solid var(--accent)}
+.st.planned{color:var(--muted);border:1px dashed var(--muted)}
+.st.done,.st.answered{color:#fff;background:var(--ink)}
+li.is-done .txt{color:var(--muted);text-decoration:line-through}
+.empty{color:var(--muted);font-style:italic}
+footer{margin:3rem auto 3rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<script src="assets/site-nav.js"></script>
+<header class="wrap">
+  <h1>Timeline / to-do</h1>
+  <p class="lede">Meeting notes, open questions and immediate goals, newest first.</p>
+  <p class="meta">Read from <a href="timeline.json"><span style="font-family:var(--mono)">timeline.json</span></a>; add an entry there and the page follows.</p>
+  <div class="filters" role="group" aria-label="Filter">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="active" aria-pressed="false">Open + planned</button>
+    <span class="sep"></span>
+    <span id="ownerFilters" style="display:contents"></span>
+  </div>
+  <div id="status" aria-live="polite">Loading timeline.json…</div>
+</header>
+
+<main class="wrap"><div class="tl" id="tl"></div></main>
+<footer class="wrap">Viewing from a local file? Browsers block reading timeline.json from file://. Serve the folder instead: <span style="font-family:var(--mono)">python -m http.server</span>, then open http://localhost:8000/timeline.html.</footer>
+
+<script>
+const tl = document.getElementById("tl"), status = document.getElementById("status");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ACTIVE = new Set(["open", "planned"]);
+let DATA = null, filt = "all";
+
+function itemHTML(it, isGoal) {
+  const tag = isGoal ? `<span class="tag n">${esc(it.n ?? "•")}</span>`
+            : it.type === "question" ? `<span class="tag q">Q</span>` : `<span class="tag">TODO</span>`;
+  const who = it.owner ? `<span class="owner">${esc(it.owner)}</span> · ` : "";
+  const extra = [
+    it.note   ? `<div class="sub">${esc(it.note)}</div>` : "",
+    it.answer ? `<div class="sub"><b>A:</b> ${esc(it.answer)}</div>` : "",
+    it.start  ? `<div class="sub"><b>Starts</b> ${esc(it.start)}</div>` : "",
+  ].join("");
+  const st = it.status || "open";
+  return `<li class="${isGoal ? "goal" : ""} ${st === "done" ? "is-done" : ""}">${tag}<div class="txt">${who}${esc(it.text)}</div>`
+       + `<span class="st ${esc(st)}">${esc(st)}</span>${extra}</li>`;
+}
+
+const keep = it => (filt === "all") || (filt === "active" ? ACTIVE.has(it.status || "open") : it.owner === filt);
+
+function render() {
+  let shown = 0;
+  tl.innerHTML = DATA.entries
+    .slice().sort((a, b) => b.date.localeCompare(a.date))
+    .map(e => {
+      const items = (e.items || []).filter(keep), goals = (e.goals || []).filter(keep);
+      shown += items.length + goals.length;
+      if (!items.length && !goals.length && filt !== "all") return "";
+      return `<section class="entry"><h2>${esc(e.title || e.date)}</h2><div class="iso">${esc(e.date)}</div>
+        ${items.length ? `<h3>Notes and to-dos</h3><ul class="items">${items.map(i => itemHTML(i, false)).join("")}</ul>` : ""}
+        ${goals.length ? `<h3>Immediate goals</h3><ul class="items">${goals.map(g => itemHTML(g, true)).join("")}</ul>` : ""}
+      </section>`;
+    }).join("") || `<p class="empty">Nothing matches this filter.</p>`;
+  return shown;
+}
+
+function setFilter(f) {
+  filt = f;
+  document.querySelectorAll(".filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+  const n = render();
+  const all = DATA.entries.flatMap(e => [...(e.items || []), ...(e.goals || [])]);
+  const open = all.filter(i => ACTIVE.has(i.status || "open")).length;
+  status.className = "ok";
+  status.textContent = `Loaded ${DATA.entries.length} entr${DATA.entries.length === 1 ? "y" : "ies"}, ${all.length} items, ${open} open or planned. Showing ${n}. Updated ${DATA.updated}.`;
+}
+
+fetch("timeline.json", {cache: "no-store"})
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+  .then(d => {
+    DATA = d;
+    const owners = [...new Set(d.entries.flatMap(e => [...(e.items || []), ...(e.goals || [])]).map(i => i.owner).filter(Boolean))];
+    document.getElementById("ownerFilters").innerHTML = owners.map(o => `<button data-f="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join("");
+    document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => setFilter(b.dataset.f)));
+    setFilter("all");
+  })
+  .catch(err => {
+    status.className = "err";
+    status.textContent = `Could not load timeline.json (${err.message}).` + (location.protocol === "file:" ? " Opened from a local file: see the note at the bottom." : "");
+    console.error("[timeline]", err);
+  });
+</script>
+</body>
+</html>

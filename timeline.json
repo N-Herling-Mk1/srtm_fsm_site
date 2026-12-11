@@ -1,0 +1,58 @@
+{
+  "project": "SRTM FSM",
+  "updated": "2026-12-11",
+  "schema": {
+    "entries": "newest first; one per meeting/date",
+    "item.type": "todo | question | goal",
+    "item.status": "open | planned | done | answered",
+    "item.start": "optional ISO date the owner plans to begin"
+  },
+  "entries": [
+    {
+      "date": "2026-12-11",
+      "title": "December 11, 2026",
+      "items": [
+        {
+          "type": "todo",
+          "owner": "Nathan",
+          "text": "Check out the GitLab links/code in the email from Clara K.",
+          "status": "open"
+        },
+        {
+          "type": "todo",
+          "owner": "Nathan",
+          "text": "Figure out what 'standards' means: poke around on GitHub, or the software PC downloaded to bigmem3.",
+          "note": "Monitor bigmem3.",
+          "status": "open"
+        },
+        {
+          "type": "question",
+          "text": "What does DCS stand for?",
+          "answer": "Detector Control System (ATLAS DCS).",
+          "status": "answered"
+        }
+      ],
+      "goals": [
+        {
+          "n": 1,
+          "owner": "Nathan",
+          "text": "Convert our FSM panel to something similar to CERN's.",
+          "status": "open"
+        },
+        {
+          "n": 2,
+          "owner": "Nathan",
+          "text": "Oracle, Grafana, archiving?",
+          "status": "open"
+        },
+        {
+          "n": 3,
+          "owner": "PC",
+          "text": "Get the spy stuff working: read/write.",
+          "start": "2026-12-21",
+          "status": "planned"
+        }
+      ]
+    }
+  ]
+}

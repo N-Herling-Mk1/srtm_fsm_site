@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="56" viewBox="0 0 320 56" role="img" aria-label="Open the front end">
+  <rect x="1.5" y="1.5" width="317" height="53" rx="10" fill="#000" stroke="#000" stroke-width="3"/>
+  <rect x="1.5" y="1.5" width="12" height="53" rx="6" fill="#e8230a"/>
+  <rect x="7" y="1.5" width="7" height="53" fill="#e8230a"/>
+  <text x="32" y="35" font-family="'Arial Black','Segoe UI Black',Arial,sans-serif" font-weight="900" font-size="17" letter-spacing="1.5" fill="#fff">OPEN THE FRONT END</text>
+  <path d="M276 28h22m-8-8 8 8-8 8" fill="none" stroke="#e8230a" stroke-width="3.5" stroke-linecap="square"/>
+</svg>

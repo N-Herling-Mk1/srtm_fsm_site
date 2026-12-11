@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRTM FSM: JCOP FSM docs</title>
+<meta name="description" content="CERN JCOP FSM reference documents (EDMS 1035382), opened in one click.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000; --muted:#59616b; --rule:#dcdfe3; --paper:#fff; --accent:#e8230a; --tint:#fff1ed; --ok:#0a7d3b;
+  --display:"Orbitron","Eurostile","Arial Black",sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --mono:"Share Tech Mono","SFMono-Regular",Consolas,monospace;
+  --col:44rem;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--body)}
+a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--col);margin:0 auto;padding:0 1.25rem}
+header.wrap{padding-top:2.75rem;padding-bottom:1rem}
+h1{font:900 clamp(2rem,6vw,3.2rem)/1 var(--display);letter-spacing:.02em;margin:0}
+.lede{font-size:1.15rem;margin:1rem 0 .4rem}
+.meta{color:var(--muted);font-size:.95rem;margin:0}
+button.open{font:700 .9rem/1 var(--display);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;
+  color:var(--accent);background:#fff;border:2px solid var(--accent);padding:.85rem 1.4rem;margin-top:1.5rem;
+  transition:background .15s,color .15s}
+button.open:hover{background:var(--accent);color:#fff}
+#status{margin:.9rem 0 .45rem;font:.95rem var(--mono);color:var(--muted);min-height:1.4em}
+#status.ok{color:var(--ok)} #status.warn{color:var(--accent)}
+.bar{height:6px;border:1px solid var(--ink);margin-bottom:1.75rem}
+.bar>div{height:100%;width:0;background:var(--ink);transition:width .12s}
+ol.docs{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule);counter-reset:n}
+ol.docs li{counter-increment:n;display:grid;grid-template-columns:2.5rem 1fr auto;gap:.75rem;align-items:baseline;
+  padding:.7rem .25rem;border-bottom:1px solid var(--rule)}
+ol.docs li::before{content:counter(n,decimal-leading-zero);font:900 .9rem var(--display);color:var(--muted)}
+ol.docs li.opened{box-shadow:inset 4px 0 0 var(--ink)}
+ol.docs li.blocked{box-shadow:inset 4px 0 0 var(--accent);background:var(--tint)}
+ol.docs .file{font:.82rem var(--mono);color:var(--muted)}
+@media (max-width:560px){ol.docs li{grid-template-columns:2rem 1fr} ol.docs .file{grid-column:2}}
+footer{margin:3.5rem auto 3rem;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script src="assets/site-nav.js"></script>
+<header class="wrap">
+  <h1>JCOP FSM docs</h1>
+  <p class="lede">The CERN JCOP FSM reference set used to build this project: course, worksheets, panel guide, SMI++.</p>
+  <p class="meta">EDMS 1035382, latest versions, hosted at CERN. Some may ask for a CERN login.</p>
+  <button class="open" id="openAll">Open all</button>
+  <div id="status" aria-live="polite"></div>
+  <div class="bar"><div id="fill"></div></div>
+</header>
+
+<main class="wrap">
+  <ol class="docs" id="list"></ol>
+</main>
+<footer class="wrap">If only the first tab opens, the browser blocked the rest as popups: allow popups for this site from the address bar, then press Open all again.</footer>
+
+<script>
+const BASE = "https://edms.cern.ch/ui/file/1035382/LATEST/";
+const DOCS = [
+  ["fsmDemoInstructions.pdf",                      "fsmDemoInstructions.pdf"],
+  ["Creating User Interface Panels for the FSM",   "FSM_Creating_Panels.pdf"],
+  ["Finite State Machines in the JCOP Framework",  "FSM_General_Usage.pdf"],
+  ["FSM Panel Reference Guide for Common Actions", "FSM_Reference_Guide.pdf"],
+  ["Finite State Machines in the JCOP Framework",  "FSM_SML_and_PVSS_Libraries.pdf"],
+  ["FSM Course Worksheets",                        "Worksheets_doc_cpdf.pdf"],
+  ["JCOP FW Update",                               "fwFSMConfDB_ppt_cpdf.pdf"],
+  ["SMI++ A Finite State Machine Toolkit",         "FSM_Presentation_ppt_cpdf.pdf"],
+  ["Untitled Document",                            "FSMConfig.pdf"],
+];
+
+const list = document.getElementById("list"), status = document.getElementById("status"), fill = document.getElementById("fill");
+const rows = DOCS.map(([title, file]) => {
+  const li = document.createElement("li");
+  const a = document.createElement("a"); a.href = BASE + file; a.target = "_blank"; a.rel = "noopener"; a.textContent = title;
+  const f = document.createElement("span"); f.className = "file"; f.textContent = file;
+  li.append(a, f); list.appendChild(li); return li;
+});
+status.textContent = `Ready: 0 / ${DOCS.length}`;
+
+// Stays synchronous inside the click so the browser counts every open as user-initiated.
+document.getElementById("openAll").addEventListener("click", () => {
+  let ok = 0;
+  DOCS.forEach(([, file], i) => {
+    rows[i].classList.remove("opened", "blocked");
+    const w = window.open(BASE + file, "_blank");
+    if (w) ok++;
+    rows[i].classList.add(w ? "opened" : "blocked");
+    fill.style.width = `${(i + 1) / DOCS.length * 100}%`;
+    console.log(`[fsm-docs] ${i + 1}/${DOCS.length} ${w ? "opened" : "BLOCKED"}: ${file}`);
+  });
+  const blocked = DOCS.length - ok;
+  status.className = blocked ? "warn" : "ok";
+  status.textContent = blocked
+    ? `Opened ${ok} / ${DOCS.length}: ${blocked} blocked. Allow popups for this site, then press Open all again.`
+    : `Opened ${ok} / ${DOCS.length}`;
+});
+</script>
+</body>
+</html>

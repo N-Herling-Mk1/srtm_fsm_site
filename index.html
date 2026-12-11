@@ -26,7 +26,7 @@ a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness
 a:hover{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:var(--col);margin:0 auto;padding:0 1.25rem}
-header.wrap{padding-top:3.5rem;padding-bottom:1.5rem}
+header.wrap{padding-top:2.25rem;padding-bottom:1.5rem}
 .mark{display:flex;align-items:center;gap:1rem}
 .mark img{width:3.25rem;height:3.25rem}
 h1{font:900 clamp(2.6rem,8vw,4.4rem)/.95 var(--display);letter-spacing:.02em;margin:0}
@@ -131,10 +131,54 @@ ul.log li p{margin:0}
 .node.done rect.box{stroke-width:2.5;stroke:var(--ink)}
 .node.done text.b{fill:var(--ink);font-weight:700}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* CRT flare (splash only) */
+.crt{display:inline-block;padding:14px;margin:0 0 2rem;background:linear-gradient(#2c2f34,#111316);border-radius:22px;
+  box-shadow:0 0 0 2px #000,inset 0 2px 0 rgba(255,255,255,.14),0 12px 26px rgba(0,0,0,.28)}
+.crt-screen{position:relative;width:min(24rem,78vw);height:10.5rem;border-radius:20px/30px;overflow:hidden;
+  background:radial-gradient(ellipse at center,#0e1c17 0%,#060a09 68%,#000 100%);
+  box-shadow:inset 0 0 42px rgba(0,0,0,.95),inset 0 0 5px rgba(130,255,205,.3)}
+.crt-noise{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.14;mix-blend-mode:screen}
+.crt-img{position:absolute;inset:0;display:grid;place-items:center;animation:crt-vroll 9s steps(1,end) infinite}
+.crt-text{position:relative;font:900 clamp(1.45rem,5.2vw,2.3rem)/1 var(--display);letter-spacing:.09em;color:#dcfff2;white-space:nowrap;
+  text-shadow:0 0 5px rgba(150,255,215,.9),0 0 18px rgba(80,255,180,.5);animation:crt-flicker 3.7s infinite,crt-shear 6.3s infinite}
+.crt-text::before,.crt-text::after{content:attr(data-t);position:absolute;inset:0;text-shadow:none;mix-blend-mode:screen;pointer-events:none}
+.crt-text::before{color:#ff2b3a;animation:crt-rgb-r 6.3s infinite}
+.crt-text::after{color:#18e6ff;animation:crt-rgb-c 6.3s infinite}
+.crt-roll{position:absolute;left:0;right:0;height:38%;top:-38%;pointer-events:none;
+  background:linear-gradient(transparent,rgba(170,255,215,.07) 40%,rgba(225,255,240,.17) 50%,rgba(170,255,215,.07) 60%,transparent);
+  animation:crt-roll 5.2s linear infinite}
+.crt-scan{position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,.38) 0 1px,transparent 1px 3px),
+             radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+.crt-glass{position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(160deg,rgba(255,255,255,.09) 0%,transparent 35%)}
+@keyframes crt-roll{to{top:100%}}
+@keyframes crt-flicker{0%,100%{opacity:1}7%{opacity:.86}8%{opacity:1}41%{opacity:.93}42%{opacity:1}77%{opacity:.8}78%{opacity:1}}
+@keyframes crt-shear{0%,88%,100%{transform:none}
+  89%{transform:skewX(-16deg) translateX(7px)}90%{transform:skewX(11deg) translateX(-5px)}
+  91%{transform:none}94%{transform:skewX(-5deg) translateX(3px)}95%{transform:none}}
+@keyframes crt-rgb-r{0%,100%{transform:translate(-1.5px,0);clip-path:none}
+  89%{transform:translate(-7px,1px);clip-path:inset(10% 0 52% 0)}90%{transform:translate(5px,0);clip-path:inset(58% 0 8% 0)}
+  91%{transform:translate(-1.5px,0);clip-path:none}94%{transform:translate(-4px,0);clip-path:inset(30% 0 40% 0)}95%{transform:translate(-1.5px,0);clip-path:none}}
+@keyframes crt-rgb-c{0%,100%{transform:translate(1.5px,0);clip-path:none}
+  89%{transform:translate(8px,-1px);clip-path:inset(48% 0 14% 0)}90%{transform:translate(-6px,0);clip-path:inset(4% 0 62% 0)}
+  91%{transform:translate(1.5px,0);clip-path:none}94%{transform:translate(4px,0);clip-path:inset(55% 0 20% 0)}95%{transform:translate(1.5px,0);clip-path:none}}
+@keyframes crt-vroll{0%,79%{transform:none}80%{transform:translateY(-34%)}81%{transform:translateY(-78%)}
+  82%{transform:translateY(62%)}83%{transform:translateY(22%)}84%{transform:translateY(6%)}85%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.crt *,.crt *::before,.crt *::after{animation:none!important}}
 </style>
 </head>
 <body>
+<script src="assets/site-nav.js"></script>
 <header class="wrap">
+  <div class="crt" role="img" aria-label="SRTM project">
+    <div class="crt-screen">
+      <canvas class="crt-noise" id="crtNoise" width="120" height="54"></canvas>
+      <div class="crt-img"><div class="crt-text" data-t="SRTM PROJECT">SRTM PROJECT</div></div>
+      <div class="crt-roll"></div><div class="crt-scan"></div><div class="crt-glass"></div>
+    </div>
+  </div>
   <div class="mark"><img src="favicon.svg" alt=""><h1>SRTM FSM</h1></div>
   <p class="lede">A JCOP finite state machine for the SRTM boards on the LAr signal processors: every board, its LASP and its IPMC reduced to one state, carried up the tree, with sends carried down.</p>
   <p class="meta">University of Arizona ATLAS group, DCS prototype on WinCC OA with the CERN JCOP framework. A public summary: the code, tests and records are kept in a private repository. Updated 25 Nov 2026.</p>
@@ -370,6 +414,21 @@ function selectMs(id, focusChart) {
 }
 document.querySelectorAll("button.ms").forEach(b => b.addEventListener("click", () => selectMs(b.dataset.ms, true)));
 selectMs((M.milestones.find(m => m.status === "in progress") || M.milestones.find(m => m.status === "next") || M.milestones[0]).id, false);
+
+// CRT static: low-res grey noise, ~24 fps, paused when off screen or tab hidden
+(function(){
+  const c = document.getElementById("crtNoise"); if (!c) return;
+  const g = c.getContext("2d"), img = g.createImageData(c.width, c.height), d = img.data;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let visible = true, last = 0;
+  const frame = () => {
+    for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255 | 0; d[i] = d[i+1] = d[i+2] = v; d[i+3] = 255; }
+    g.putImageData(img, 0, 0);
+  };
+  frame(); if (still) return;
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(c);
+  (function loop(t){ if (visible && !document.hidden && t - last > 41) { frame(); last = t; } requestAnimationFrame(loop); })(0);
+})();
 </script>
 </body>
 </html>
