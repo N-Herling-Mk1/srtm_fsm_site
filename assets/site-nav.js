@@ -9,6 +9,7 @@
     ["design.html",            "Panel design"],
     ["fsm_docs_launcher.html", "FSM docs"],
     ["timeline.html",          "Timeline"],
+    ["images.html",            "Images"],
   ];
 
   const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();

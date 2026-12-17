@@ -168,6 +168,13 @@ ul.log li p{margin:0}
 @keyframes crt-vroll{0%,79%{transform:none}80%{transform:translateY(-34%)}81%{transform:translateY(-78%)}
   82%{transform:translateY(62%)}83%{transform:translateY(22%)}84%{transform:translateY(6%)}85%,100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.crt *,.crt *::before,.crt *::after{animation:none!important}}
+
+/* where the images are */
+.imgnote{max-width:84rem;margin:1rem auto 0;padding:0 1.25rem}
+.imgnote>div{border:5px solid var(--accent);background:var(--tint);padding:1.5rem 1.75rem}
+.imgnote .big{font:900 clamp(1.5rem,4.2vw,2.7rem)/1.08 var(--display);letter-spacing:.02em;margin:0}
+.imgnote p{margin:.75rem 0 0;max-width:46rem;font-size:1.1rem}
+.imgnote .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.1rem}
 </style>
 </head>
 <body>
@@ -183,7 +190,7 @@ ul.log li p{margin:0}
   <div class="overview">
   <div class="mark"><img src="favicon.svg" alt=""><h1>SRTM FSM</h1></div>
   <p class="lede">A JCOP finite state machine for the SRTM boards on the LAr signal processors: every board, its LASP and its IPMC reduced to one state, carried up the tree, with sends carried down.</p>
-  <p class="meta">University of Arizona ATLAS group, DCS prototype on WinCC OA with the CERN JCOP framework. A public summary: the code, tests and records are kept in a private repository. Updated 25 Nov 2026.</p>
+  <p class="meta">University of Arizona ATLAS group, DCS prototype on WinCC OA with the CERN JCOP framework. A public summary: the code, tests and records are kept in a private repository. Updated 16 Dec 2026.</p>
   <p class="meta nav" style="margin-top:.9rem"><a class="btn" href="design.html">Panel design (mockups)</a></p>
   <div class="progress" aria-label="Milestone progress">
     <ol><li class='seg s-done' title='M1: One IPMC device changes colour (done)'><span>M1</span></li><li class='seg s-done' title='M2: A full board (done)'><span>M2</span></li><li class='seg s-done' title='M3: Sending (done)'><span>M3</span></li><li class='seg s-done' title='M4: Liveness (done)'><span>M4</span></li><li class='seg s-done' title='M5: The fleet, by script (done)'><span>M5</span></li><li class='seg s-done' title='M6: Scale (done)'><span>M6</span></li><li class='seg s-done' title='M7: Alarms (done)'><span>M7</span></li><li class='seg s-in-progress' title='M8: Panels and the group layer (in progress)'><span>M8</span></li><li class='seg s-planned' title='M9: Archiving (planned)'><span>M9</span></li></ol>
@@ -191,6 +198,12 @@ ul.log li p{margin:0}
   </div>
 </div>
 </header>
+
+<section class="imgnote" aria-label="Where the images are"><div>
+  <p class="big">The images are in the private repo</p>
+  <p>Seven screenshots of CERN reference panels. They open only when you are signed in to GitHub with access.</p>
+  <div class="acts"><a class="btn accent" href="images.html">Get the images</a></div>
+</div></section>
 
 <section class="chart" aria-labelledby="h-flow">
   <h2 id="h-flow">The planned software</h2>
@@ -273,7 +286,9 @@ ul.log li p{margin:0}
 
   <section aria-labelledby="h-log">
     <h2 id="h-log">Progress log</h2>
-    <ul class="log"><li><span class='mono'>25 Nov 2026</span><p>M8 final form planned, with mockups of both panels. SRTM_TREE (the state machine, driven by hand): each layer&#x27;s band tinted by its worst state, an &#x27;At this level&#x27; box with the selected node&#x27;s device units, an &#x27;Explain&#x27; box saying why a node is in its state and what each button does. SRTM_DEMO: the same tree plus a 16-step tour (warning, error, exclude/include, SEND, failed SEND and RECOVER, a dead board server, a dead evaluator) with NOW/NEXT narration and an ok/MISS check per step. Every section carries a coloured border: teal for the state machine, magenta for the demo and anything scripted.</p></li>
+    <ul class="log"><li><span class='mono'>16 Dec 2026</span><p>SPI read and write shown by Prof. Cheu with a standalone program: four words written to the SPI FIFO, the same four read back. Getting past one word needed a small delay when using the master control register. Not connected to the FSM: sends still go through the srtm_send stub. Next steps to be discussed.</p></li>
+<li><span class='mono'>16 Dec 2026</span><p>Seven screenshots of CERN&#x27;s EMF panels filed in the private repository, as the reference for bringing our panels closer to CERN&#x27;s.</p></li>
+<li><span class='mono'>25 Nov 2026</span><p>M8 final form planned, with mockups of both panels. SRTM_TREE (the state machine, driven by hand): each layer&#x27;s band tinted by its worst state, an &#x27;At this level&#x27; box with the selected node&#x27;s device units, an &#x27;Explain&#x27; box saying why a node is in its state and what each button does. SRTM_DEMO: the same tree plus a 16-step tour (warning, error, exclude/include, SEND, failed SEND and RECOVER, a dead board server, a dead evaluator) with NOW/NEXT narration and an ok/MISS check per step. Every section carries a coloured border: teal for the state machine, magenta for the demo and anything scripted.</p></li>
 <li><span class='mono'>23 Nov 2026</span><p>M8 part 2: the group layer was built on 6 Nov (SRTM_FLEET -&gt; two groups -&gt; eight boards, each group its own SMI domain); group test 11/11 and the M5 fleet test 11/11 on the new tree. Two framework lessons: a type made by script also needs its SMI class files, and a child control unit starts excluded until its tree is taken. Added: exclude/include steps, buttons to move between the layers, and SRTM_TREE, the three layers in one window.</p></li>
 <li><span class='mono'>30 Oct 2026</span><p>M8 part 1: all 14 replay rows run and passed. Found the gap: the tree has two of its three layers (no SRTM_GROUP since M5); M8 part 2 builds it. Archiving raised by Prof. Cheu: M9, to scope. Operator guide written from the session&#x27;s screenshots.</p></li>
 <li><span class='mono'>30 Oct 2026</span><p>M8: M2 to M5 replayed from the panels alone, opened from the FSM tree: 12 of 14 rows run, all pass (LASP faults, IPMC bits, send / fail / refuse / recover, evaluator death, a killed ghost turning only its board ERROR, SEND to the whole fleet). Taking the tree is not needed. Fixed: an undefined alert-state constant, a ghost summary counted too early, a dead source still reading green.</p></li>

@@ -58,6 +58,8 @@ ul.items li.goal{box-shadow:inset 4px 0 0 var(--accent);padding-left:.8rem}
 .st{grid-column:3;grid-row:1;font:.8rem var(--mono);padding:0 .4rem;white-space:nowrap}
 .st.open{color:var(--accent);border:1px solid var(--accent)}
 .st.planned{color:var(--muted);border:1px dashed var(--muted)}
+.st.in-progress{color:#fff;background:var(--accent)}
+.st.logged{color:var(--muted)}
 .st.done,.st.answered{color:#fff;background:var(--ink)}
 li.is-done .txt{color:var(--muted);text-decoration:line-through}
 .empty{color:var(--muted);font-style:italic}
@@ -72,7 +74,7 @@ footer{margin:3rem auto 3rem;color:var(--muted);font-size:.9rem}
   <p class="meta">Read from <a href="timeline.json"><span style="font-family:var(--mono)">timeline.json</span></a>; add an entry there and the page follows.</p>
   <div class="filters" role="group" aria-label="Filter">
     <button data-f="all" aria-pressed="true">All</button>
-    <button data-f="active" aria-pressed="false">Open + planned</button>
+    <button data-f="active" aria-pressed="false">Open, planned, in progress</button>
     <span class="sep"></span>
     <span id="ownerFilters" style="display:contents"></span>
   </div>
@@ -85,21 +87,22 @@ footer{margin:3rem auto 3rem;color:var(--muted);font-size:.9rem}
 <script>
 const tl = document.getElementById("tl"), status = document.getElementById("status");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ACTIVE = new Set(["open", "planned"]);
+const ACTIVE = new Set(["open", "planned", "in progress"]);
 let DATA = null, filt = "all";
 
 function itemHTML(it, isGoal) {
   const tag = isGoal ? `<span class="tag n">${esc(it.n ?? "•")}</span>`
-            : it.type === "question" ? `<span class="tag q">Q</span>` : `<span class="tag">TODO</span>`;
+            : it.type === "question" ? `<span class="tag q">Q</span>` : it.type === "note" ? `<span class="tag q">NOTE</span>` : `<span class="tag">TODO</span>`;
   const who = it.owner ? `<span class="owner">${esc(it.owner)}</span> · ` : "";
   const extra = [
     it.note   ? `<div class="sub">${esc(it.note)}</div>` : "",
     it.answer ? `<div class="sub"><b>A:</b> ${esc(it.answer)}</div>` : "",
+    it.link   ? `<div class="sub"><a href="${esc(it.link.href)}">${esc(it.link.text)}</a></div>` : "",
     it.start  ? `<div class="sub"><b>Starts</b> ${esc(it.start)}</div>` : "",
   ].join("");
   const st = it.status || "open";
   return `<li class="${isGoal ? "goal" : ""} ${st === "done" ? "is-done" : ""}">${tag}<div class="txt">${who}${esc(it.text)}</div>`
-       + `<span class="st ${esc(st)}">${esc(st)}</span>${extra}</li>`;
+       + `<span class="st ${esc(st.replace(/ /g, "-"))}">${esc(st)}</span>${extra}</li>`;
 }
 
 const keep = it => (filt === "all") || (filt === "active" ? ACTIVE.has(it.status || "open") : it.owner === filt);
@@ -127,7 +130,7 @@ function setFilter(f) {
   const all = DATA.entries.flatMap(e => [...(e.items || []), ...(e.goals || [])]);
   const open = all.filter(i => ACTIVE.has(i.status || "open")).length;
   status.className = "ok";
-  status.textContent = `Loaded ${DATA.entries.length} entr${DATA.entries.length === 1 ? "y" : "ies"}, ${all.length} items, ${open} open or planned. Showing ${n}. Updated ${DATA.updated}.`;
+  status.textContent = `Loaded ${DATA.entries.length} entr${DATA.entries.length === 1 ? "y" : "ies"}, ${all.length} items, ${open} active. Showing ${n}. Updated ${DATA.updated}.`;
 }
 
 fetch("timeline.json", {cache: "no-store"})

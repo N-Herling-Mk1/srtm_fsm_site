@@ -1,13 +1,43 @@
 {
   "project": "SRTM FSM",
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "schema": {
     "entries": "newest first; one per meeting/date",
-    "item.type": "todo | question | goal",
-    "item.status": "open | planned | done | answered",
-    "item.start": "optional ISO date the owner plans to begin"
+    "item.type": "todo | question | goal | note",
+    "item.status": "open | planned | in progress | done | answered | logged (notes)",
+    "item.start": "optional ISO date the owner plans to begin",
+    "item.link": "optional {text, href}"
   },
   "entries": [
+    {
+      "date": "2026-12-16",
+      "title": "December 16, 2026",
+      "items": [
+        {
+          "type": "note",
+          "owner": "PC",
+          "text": "Standalone SPI program works: four words written to the SPI FIFO, the same four read back.",
+          "note": "At first only one word could be read; using the master control register needed a small delay.",
+          "status": "logged"
+        },
+        {
+          "type": "todo",
+          "owner": "Nathan",
+          "text": "Meet with PC to discuss the next SPI steps.",
+          "status": "open"
+        },
+        {
+          "type": "note",
+          "owner": "Nathan",
+          "text": "Seven screenshots of CERN reference panels filed in the private repo, for goal 1 of December 11.",
+          "link": {
+            "text": "Where the images are",
+            "href": "images.html"
+          },
+          "status": "logged"
+        }
+      ]
+    },
     {
       "date": "2026-12-11",
       "title": "December 11, 2026",
@@ -48,9 +78,9 @@
         {
           "n": 3,
           "owner": "PC",
-          "text": "Get the spy stuff working: read/write.",
-          "start": "2026-12-21",
-          "status": "planned"
+          "text": "Get the SPI working: read/write.",
+          "status": "in progress",
+          "note": "First result logged 16 Dec, ahead of the planned 21 Dec start: standalone read and write work."
         }
       ]
     }
